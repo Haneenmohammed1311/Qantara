@@ -1,0 +1,45 @@
+SAMPLE REQUEST FOR PROPOSAL (FICTIONAL, WRITTEN FOR A HACKATHON DEMO)
+Dispatch and Driver Tracking for Riyadh Fleet Logistics
+
+1. Background
+1.1 Riyadh Fleet Logistics is a fictional delivery company with about 60 drivers serving local businesses.
+1.2 Dispatchers currently assign jobs by phone and spreadsheet, which causes missed deliveries and slow updates.
+
+2. Objectives
+2.1 Replace phone and spreadsheet dispatching with a web dashboard.
+2.2 Let drivers update delivery status from their phones without installing an app.
+2.3 Deliver the first usable version within 12 weeks.
+
+3. Dispatch Dashboard
+3.1 Dispatchers create delivery jobs with pickup address, drop-off address, time window and notes.
+3.2 Dispatchers assign jobs to drivers and see all active jobs on a map.
+3.3 The dashboard highlights jobs that are late or at risk of being late.
+
+4. Driver Web App
+4.1 Drivers log in from a phone browser and see only their assigned jobs.
+4.2 Drivers mark each job as accepted, picked up, delivered or failed, with a reason when failed.
+4.3 Drivers can take a photo as proof of delivery, which is attached to the job.
+4.4 The interface must work in Arabic and English and be usable on slow connections.
+
+5. Notifications
+5.1 Customers receive an SMS with a tracking link when a job is picked up.
+5.2 Dispatchers receive an alert when a driver reports a failed delivery.
+
+6. Reporting
+6.1 Weekly report of on-time delivery percentage by driver and by customer.
+6.2 Export reports to CSV.
+
+7. Non-functional Requirements
+7.1 Support 60 drivers and 1,000 jobs per day.
+7.2 Driver location updates at least every 60 seconds while a job is active.
+7.3 Store photos and location data securely, and keep them for 12 months.
+
+8. Exclusions
+8.1 Route optimisation, billing and a native driver app are out of scope for this phase.
+
+9. Timeline and Budget
+9.1 Delivery in 12 weeks.
+9.2 Indicative budget: USD 22,000 to 38,000, fixed price.
+
+10. Proposal Requirements
+10.1 Provide scope breakdown with estimated hours, team, price in USD, assumptions and risks.

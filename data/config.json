@@ -1,0 +1,65 @@
+{
+  "_note": "Assumptions for a hackathon demo. Confirm every value before presenting. None are market facts.",
+  "usd_egp": {
+    "value": 55,
+    "as_of": "VERIFY ON THE CBE PAGE BEFORE THE DEMO",
+    "source": "https://www.cbe.org.eg/en/economic-research/statistics/cbe-exchange-rates"
+  },
+  "pricing": {
+    "default_price_usd": 36000,
+    "labour_and_tools_base_egp": 800000,
+    "default_payroll_increase": 0.1,
+    "overhead_pct_of_revenue": 0.15,
+    "target_margin": 0.35,
+    "retention_pool_share": 0.3,
+    "engineers": 4,
+    "duration_months": 4,
+    "hours_per_engineer_week": 40
+  },
+  "confidence_gate": 0.7,
+  "export_it": {
+    "status": "NOT COUNTED IN MARGIN. Re-check tier rates and regional bonus rule on the ITIDA Export-IT page before presenting.",
+    "tier_rates_seen_on_itida_page": {
+      "micro": 0.3,
+      "small": 0.15,
+      "medium_growth": 0.1
+    },
+    "regional_bonus_seen": 0.1,
+    "regional_bonus_additive_or_relative": "UNCONFIRMED"
+  },
+  "radar": {
+    "promotion_weeks_threshold": 8,
+    "salary_bands_egp_assumed": {
+      "junior": [
+        10000,
+        22000
+      ],
+      "mid": [
+        18000,
+        42000
+      ],
+      "senior": [
+        35000,
+        70000
+      ]
+    },
+    "salary_bands_note": "Taken from the team proposal and unsourced. Treat as assumptions."
+  },
+  "rate_card": {
+    "confirmed": false,
+    "note": "PLACEHOLDER assumptions. Pay levels come from the unsourced salary bands in the team proposal. Replace with your agency's real figures, then set confirmed to true.",
+    "monthly_gross_egp": {
+      "junior": 16000,
+      "mid": 30000,
+      "senior": 52000
+    },
+    "team_mix": {
+      "junior": 0.3,
+      "mid": 0.5,
+      "senior": 0.2
+    },
+    "employer_load": 1.2,
+    "billable_hours_per_month": 120,
+    "tools_and_cloud_egp": 24000
+  }
+}

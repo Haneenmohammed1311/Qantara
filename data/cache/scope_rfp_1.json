@@ -1,0 +1,143 @@
+{
+  "summary": "Bilingual online store with search, checkout, admin and reporting for a 14-store retailer, delivered in 16 weeks.",
+  "epics": [
+    {
+      "title": "Catalogue, variants and product pages",
+      "description": "Products with size and colour variants, per-variant stock and image galleries.",
+      "rfp_clause_refs": [
+        "3.1",
+        "3.3"
+      ],
+      "story_points": 13,
+      "hours_optimistic": 100,
+      "hours_likely": 130,
+      "hours_pessimistic": 190,
+      "similar_project_ids": [
+        "P01",
+        "P08"
+      ]
+    },
+    {
+      "title": "Bilingual search and filters",
+      "description": "Arabic and English search with spelling tolerance and category, price and availability filters.",
+      "rfp_clause_refs": [
+        "3.2"
+      ],
+      "story_points": 13,
+      "hours_optimistic": 70,
+      "hours_likely": 90,
+      "hours_pessimistic": 140,
+      "similar_project_ids": [
+        "P01",
+        "P08"
+      ]
+    },
+    {
+      "title": "Cart, checkout and payments",
+      "description": "Guest and account checkout, regional card gateway and cash on delivery.",
+      "rfp_clause_refs": [
+        "4.1",
+        "4.2",
+        "4.3"
+      ],
+      "story_points": 21,
+      "hours_optimistic": 140,
+      "hours_likely": 200,
+      "hours_pessimistic": 300,
+      "similar_project_ids": [
+        "P01",
+        "P02"
+      ]
+    },
+    {
+      "title": "Order notifications",
+      "description": "Order confirmation by email and SMS in the shopper's language.",
+      "rfp_clause_refs": [
+        "4.4"
+      ],
+      "story_points": 5,
+      "hours_optimistic": 30,
+      "hours_likely": 45,
+      "hours_pessimistic": 70,
+      "similar_project_ids": [
+        "P09"
+      ]
+    },
+    {
+      "title": "Admin area with roles",
+      "description": "Product, price, stock and order management in Arabic and English with three roles.",
+      "rfp_clause_refs": [
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "story_points": 21,
+      "hours_optimistic": 120,
+      "hours_likely": 170,
+      "hours_pessimistic": 260,
+      "similar_project_ids": [
+        "P07",
+        "P01"
+      ]
+    },
+    {
+      "title": "Sales dashboard and exports",
+      "description": "Daily sales by store and category, CSV export and low stock alerts.",
+      "rfp_clause_refs": [
+        "6.1",
+        "6.2",
+        "6.3"
+      ],
+      "story_points": 13,
+      "hours_optimistic": 80,
+      "hours_likely": 120,
+      "hours_pessimistic": 190,
+      "similar_project_ids": [
+        "P04",
+        "P11"
+      ]
+    },
+    {
+      "title": "Nightly stock sync",
+      "description": "File-based nightly import from the client's inventory system.",
+      "rfp_clause_refs": [
+        "8.1"
+      ],
+      "story_points": 5,
+      "hours_optimistic": 25,
+      "hours_likely": 40,
+      "hours_pessimistic": 70,
+      "similar_project_ids": [
+        "P07"
+      ]
+    },
+    {
+      "title": "Performance and data protection",
+      "description": "Load for 500 shoppers, mobile page speed, regional hosting and availability target.",
+      "rfp_clause_refs": [
+        "7.1",
+        "7.2",
+        "7.3",
+        "7.4"
+      ],
+      "story_points": 8,
+      "hours_optimistic": 40,
+      "hours_likely": 60,
+      "hours_pessimistic": 100,
+      "similar_project_ids": []
+    }
+  ],
+  "assumptions": [
+    "The client chooses the payment provider before week 2.",
+    "The inventory export file format is supplied by the client.",
+    "Delivery estimates use fixed rules, not live courier data."
+  ],
+  "risks": [
+    "Payment provider onboarding can delay checkout testing.",
+    "Arabic search quality needs real product data to tune.",
+    "16 weeks leaves little room for scope changes."
+  ],
+  "duration_weeks": 16,
+  "confidence": 0.78,
+  "_segmentation": "377d4021a5f2"
+}

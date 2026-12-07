@@ -1,0 +1,17 @@
+{
+  "_note": "SAMPLE DATA written for a hackathon demo. Not real client projects. Replace with real history when available.",
+  "projects": [
+    {"id":"P01","split":"train","title":"Online store for a furniture brand","summary":"Bilingual storefront with variants, search, cart and card payments.","tech_tags":["ecommerce","search","payments","arabic-rtl"],"story_points":120,"estimated_hours":780,"actual_hours":920,"contract_usd":31000},
+    {"id":"P02","split":"train","title":"Payment gateway integration for a ticketing site","summary":"Card payments, refunds and webhooks for an events site.","tech_tags":["payments","integration"],"story_points":28,"estimated_hours":160,"actual_hours":210,"contract_usd":6500},
+    {"id":"P03","split":"test","title":"Bilingual admin panel for a retail chain","summary":"Product and order admin with roles, Arabic and English, right-to-left layout.","tech_tags":["admin","arabic-rtl","roles"],"story_points":40,"estimated_hours":240,"actual_hours":270,"contract_usd":9000},
+    {"id":"P04","split":"train","title":"Sales dashboard for a restaurant group","summary":"Daily revenue by branch and category with CSV export.","tech_tags":["reporting","dashboard","csv-export"],"story_points":32,"estimated_hours":190,"actual_hours":215,"contract_usd":7500},
+    {"id":"P05","split":"train","title":"Delivery tracking web app for a courier startup","summary":"Job creation, driver assignment and live map for couriers.","tech_tags":["dispatch","maps","dashboard"],"story_points":85,"estimated_hours":520,"actual_hours":640,"contract_usd":21000},
+    {"id":"P06","split":"test","title":"Driver web app with proof of delivery","summary":"Mobile web app for drivers with status updates and photo upload.","tech_tags":["pwa","dispatch","photo-upload","arabic-rtl"],"story_points":50,"estimated_hours":300,"actual_hours":330,"contract_usd":12000},
+    {"id":"P07","split":"train","title":"Inventory management portal","summary":"Stock levels, low stock alerts and nightly file sync with an ERP export.","tech_tags":["inventory","integration","alerts"],"story_points":72,"estimated_hours":450,"actual_hours":520,"contract_usd":17500},
+    {"id":"P08","split":"train","title":"Real estate listing site","summary":"Listings with filters, galleries and agent accounts.","tech_tags":["search","listings","galleries"],"story_points":60,"estimated_hours":360,"actual_hours":380,"contract_usd":14000},
+    {"id":"P09","split":"train","title":"Appointment booking for a clinic network","summary":"Booking calendar, reminders by SMS, staff roles.","tech_tags":["booking","sms","roles"],"story_points":68,"estimated_hours":410,"actual_hours":500,"contract_usd":16500},
+    {"id":"P10","split":"test","title":"Loyalty and coupons module","summary":"Points, coupon codes and promotion rules for an online store.","tech_tags":["ecommerce","promotions"],"story_points":36,"estimated_hours":220,"actual_hours":285,"contract_usd":8800},
+    {"id":"P11","split":"train","title":"Scheduled reports and CSV export","summary":"Report builder with scheduled email delivery and CSV export.","tech_tags":["reporting","csv-export"],"story_points":20,"estimated_hours":120,"actual_hours":150,"contract_usd":4800},
+    {"id":"P12","split":"train","title":"Marketplace MVP","summary":"Two-sided marketplace with seller onboarding, listings and payments.","tech_tags":["marketplace","payments","search"],"story_points":150,"estimated_hours":900,"actual_hours":1180,"contract_usd":36000}
+  ]
+}

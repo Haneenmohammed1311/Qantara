@@ -1,0 +1,55 @@
+SAMPLE REQUEST FOR PROPOSAL (FICTIONAL, WRITTEN FOR A HACKATHON DEMO)
+Online Store for Al Noor Home Goods
+
+1. Background
+1.1 Al Noor Home Goods is a fictional furniture and home goods retailer with 14 stores in Saudi Arabia and Kuwait.
+1.2 The company wants a new online store to replace a basic catalogue website that cannot take orders.
+1.3 Customers shop in Arabic and English, mostly on mobile phones.
+
+2. Objectives
+2.1 Launch the online store within 16 weeks of contract signature.
+2.2 Let customers find products quickly and pay online or on delivery.
+2.3 Give staff one place to manage products and orders.
+
+3. Catalogue and Search
+3.1 Products have variants such as size and colour, with separate stock counts per variant.
+3.2 Shoppers can search in Arabic and English, tolerate small spelling mistakes, and filter by category, price range and availability.
+3.3 Each product page shows an image gallery, description, price in SAR, and delivery estimate.
+
+4. Cart, Checkout and Payments
+4.1 Shoppers can check out as a guest or with an account.
+4.2 Card payments go through a regional payment provider chosen by the client.
+4.3 Cash on delivery is available for selected cities.
+4.4 Order confirmation is sent by email and SMS in the shopper's language.
+
+5. Administration
+5.1 Staff can create and edit products, prices, stock and promotions.
+5.2 The admin area works in Arabic and English, including right-to-left layout.
+5.3 There are three roles: administrator, store manager and support agent, with different permissions.
+
+6. Reporting
+6.1 A daily sales dashboard shows revenue by store and by product category.
+6.2 Any report can be exported to CSV.
+6.3 The system sends an alert when a product's stock falls below a set level.
+
+7. Non-functional Requirements
+7.1 Support at least 500 shoppers browsing at the same time.
+7.2 Product pages load in under 3 seconds on a mid-range phone over 4G.
+7.3 Customer data is stored in the region and handled according to applicable data protection rules.
+7.4 Target availability of 99.5 percent.
+
+8. Integration and Exclusions
+8.1 Stock levels are synchronised once per night from the client's existing inventory system using a file export.
+8.2 Native mobile apps, loyalty programmes and marketplace features are out of scope.
+
+9. Timeline and Budget
+9.1 Delivery in 16 weeks.
+9.2 Indicative budget: USD 30,000 to 45,000, fixed price, payable in milestones.
+
+10. Proposal Requirements
+10.1 Describe the team, approach and a work breakdown with estimated hours.
+10.2 State the price in USD, assumptions and main risks.
+10.3 Provide two references from comparable projects.
+
+11. Evaluation
+Technical approach 40 percent, relevant experience 25 percent, price 25 percent, timeline 10 percent.

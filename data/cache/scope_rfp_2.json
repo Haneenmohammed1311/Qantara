@@ -1,0 +1,159 @@
+{
+  "summary": "Dispatch dashboard and driver web app with proof of delivery, alerts and weekly reports for a 60-driver fleet, delivered in 12 weeks.",
+  "epics": [
+    {
+      "title": "Job creation and dispatcher dashboard",
+      "description": "Create jobs, assign drivers and see active jobs on a map.",
+      "rfp_clause_refs": [
+        "3.1",
+        "3.2"
+      ],
+      "story_points": 21,
+      "hours_optimistic": 90,
+      "hours_likely": 130,
+      "hours_pessimistic": 200,
+      "similar_project_ids": [
+        "P05"
+      ]
+    },
+    {
+      "title": "Late job highlighting",
+      "description": "Flag jobs that are late or at risk of being late.",
+      "rfp_clause_refs": [
+        "3.3"
+      ],
+      "story_points": 5,
+      "hours_optimistic": 20,
+      "hours_likely": 35,
+      "hours_pessimistic": 60,
+      "similar_project_ids": [
+        "P05"
+      ]
+    },
+    {
+      "title": "Driver login and job list",
+      "description": "Phone login and a list showing only the driver's own jobs.",
+      "rfp_clause_refs": [
+        "4.1"
+      ],
+      "story_points": 5,
+      "hours_optimistic": 30,
+      "hours_likely": 45,
+      "hours_pessimistic": 70,
+      "similar_project_ids": [
+        "P05"
+      ]
+    },
+    {
+      "title": "Status updates",
+      "description": "Accepted, picked up, delivered and failed with a reason.",
+      "rfp_clause_refs": [
+        "4.2"
+      ],
+      "story_points": 8,
+      "hours_optimistic": 35,
+      "hours_likely": 50,
+      "hours_pessimistic": 80,
+      "similar_project_ids": [
+        "P05"
+      ]
+    },
+    {
+      "title": "Proof of delivery photo",
+      "description": "Photo capture and upload attached to the job.",
+      "rfp_clause_refs": [
+        "4.3"
+      ],
+      "story_points": 8,
+      "hours_optimistic": 30,
+      "hours_likely": 45,
+      "hours_pessimistic": 75,
+      "similar_project_ids": [
+        "P05"
+      ]
+    },
+    {
+      "title": "Bilingual low-bandwidth interface",
+      "description": "Arabic and English layout that works on slow connections.",
+      "rfp_clause_refs": [
+        "4.4"
+      ],
+      "story_points": 13,
+      "hours_optimistic": 40,
+      "hours_likely": 60,
+      "hours_pessimistic": 100,
+      "similar_project_ids": []
+    },
+    {
+      "title": "Notifications",
+      "description": "SMS tracking link to customers and failed-delivery alerts to dispatchers.",
+      "rfp_clause_refs": [
+        "5.1",
+        "5.2"
+      ],
+      "story_points": 13,
+      "hours_optimistic": 45,
+      "hours_likely": 70,
+      "hours_pessimistic": 110,
+      "similar_project_ids": [
+        "P09"
+      ]
+    },
+    {
+      "title": "Location updates",
+      "description": "Driver location at least every 60 seconds during active jobs.",
+      "rfp_clause_refs": [
+        "7.2"
+      ],
+      "story_points": 13,
+      "hours_optimistic": 40,
+      "hours_likely": 65,
+      "hours_pessimistic": 110,
+      "similar_project_ids": [
+        "P05"
+      ]
+    },
+    {
+      "title": "Weekly reports and CSV",
+      "description": "On-time delivery by driver and customer with CSV export.",
+      "rfp_clause_refs": [
+        "6.1",
+        "6.2"
+      ],
+      "story_points": 8,
+      "hours_optimistic": 40,
+      "hours_likely": 60,
+      "hours_pessimistic": 100,
+      "similar_project_ids": [
+        "P04",
+        "P11"
+      ]
+    },
+    {
+      "title": "Scale, security and retention",
+      "description": "60 drivers, 1,000 jobs a day, secure photo and location storage for 12 months.",
+      "rfp_clause_refs": [
+        "7.1",
+        "7.3"
+      ],
+      "story_points": 8,
+      "hours_optimistic": 30,
+      "hours_likely": 50,
+      "hours_pessimistic": 90,
+      "similar_project_ids": []
+    }
+  ],
+  "assumptions": [
+    "An SMS provider is chosen by the client.",
+    "Map tiles come from a hosted map service.",
+    "Route optimisation is out of scope."
+  ],
+  "risks": [
+    "Location update frequency may drain driver phone batteries.",
+    "Photo storage costs grow over 12 months.",
+    "12 weeks is tight for ten work items."
+  ],
+  "duration_weeks": 12,
+  "confidence": 0.72,
+  "_segmentation": "f6280942572d"
+}
