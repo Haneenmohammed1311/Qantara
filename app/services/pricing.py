@@ -36,6 +36,7 @@ def price_quote(
     *,
     labour_egp: Decimal | None = None,
     tools_egp: Decimal = ZERO,
+    overhead_egp: Decimal | None = None,
     engineers: int | None = None,
     months: Decimal | None = None,
 ) -> QuoteResult:
@@ -44,7 +45,7 @@ def price_quote(
     revenue = req.price_usd * req.fx_rate
     base = cfg.labour_and_tools_base_egp if labour_egp is None else labour_egp
     labour = base * (ONE + req.payroll_increase)
-    overhead = cfg.overhead_pct_of_revenue * revenue
+    overhead = cfg.overhead_pct_of_revenue * revenue if overhead_egp is None else overhead_egp
     total = labour + tools_egp + overhead
     margin = revenue - total
     margin_pct = margin / revenue
