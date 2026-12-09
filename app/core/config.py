@@ -28,6 +28,12 @@ class Settings(BaseSettings):
     retriever: Literal["chroma", "keyword"] = "chroma"
     embedding_model: str = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
     # ^ 50+ languages including Arabic, 384 dimensions, small enough for a laptop CPU
+    # Marketplace (Qantara): database, uploads, sessions
+    database_url: str = f"sqlite:///{(ROOT / 'data' / 'qantara.db').as_posix()}"
+    upload_dir: Path = ROOT / "data" / "uploads"
+    max_upload_mb: int = 10
+    cookie_secure: bool = False
+    session_hours: int = 12
 
     @property
     def chroma_dir(self) -> Path:

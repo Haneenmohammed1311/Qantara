@@ -1,14 +1,61 @@
-# Export Deal Desk
+# Qantara
 
-A hackathon prototype that helps an Egyptian software house **price a hard-currency contract before
-promising it**. It reads a client's RFP, drafts a scope with hour estimates, and shows the margin
-under exchange-rate and payroll scenarios, including how much margin could fund a pay-protection pool.
+AI-powered **B2B proposal matching and business intelligence marketplace**. Clients upload an RFP, get up to three
+explained company matches and send independent submissions; companies evaluate each proposal against **their own**
+historical projects and cost assumptions, get an advisory GO / GO WITH CONDITIONS / NO-GO, and submit an offer or
+decline. One FastAPI service serves the API and both portals (Jinja2 + vanilla JS, no build step).
 
-> **Status:** prototype for a 2-day hackathon. Includes the Scenario Pack v1 financial tools (break-even rate, cash curve, price corridor, capacity floor, retention plan) and a web page at `/app/`. Past projects, engineers and all pricing figures are
-> sample assumptions, not market data. One RFP in `data/` is a real public document (see
-> `data/SOURCES.md`). The retention radar and the web front end are not built yet (see the roadmap).
+> ## Security notice: rotate the Gemini key
+> An earlier version of `.env.example` contained a **real Gemini API key**. It has been replaced with placeholders,
+> but the key is in the repository history and must be treated as compromised. **Revoke it in Google AI Studio and
+> create a new one**, put the new key only in your local `.env` (which is git-ignored), and, if this repository is
+> shared, purge the old key from history (for example with `git filter-repo`).
 
-**New here? Follow [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md), which walks through every step from opening VS Code.**
+## Run the marketplace (5 minutes)
+
+```bash
+uv sync                                   # installs everything; no Node/npm needed
+cp .env.example .env                      # Windows: copy .env.example .env  (Gemini key optional)
+uv run alembic upgrade head               # creates the database (SQLite by default)
+QANTARA_DEMO_PASSWORD=choose-a-password uv run python -m scripts.seed_demo   # optional demo data
+uv run uvicorn app.main:app --reload
+```
+
+Open http://localhost:8000 . Register as a client or a company, or log in with the demo accounts
+(`demo-client@qantara.local`, `demo-company1..3@qantara.local`, password from `QANTARA_DEMO_PASSWORD`).
+Demo companies are labelled "(sample data)": they share the 12 sample projects of `data/past_projects.json`,
+which are **not** real projects and are never given to real companies.
+
+* **PostgreSQL:** set `DATABASE_URL=postgresql+psycopg://user:pass@host/db`, install a driver (`uv add psycopg[binary]`)
+  and run `uv run alembic upgrade head`. No code changes.
+* **Gemini:** optional. Without `GEMINI_API_KEY`, or without the user's consent, RFPs are analysed by a local
+  rule-based extractor (labelled as such, low confidence). With a key, the client must tick the consent box before
+  the RFP is sent to Gemini; the company must also consent before its history summaries are sent. Every choice is
+  stored in `consent_records`.
+* **Tests:** `uv run pytest` (no key, no network, no model download; Gemini is faked).
+
+| Portal | Pages |
+|---|---|
+| Client `/client` | Home (upload/paste, Top 3 matches, select & send, status), Projects, Project details & analysis, My Proposals, Compare offers, Profile, Help |
+| Company `/company` | Dashboard, Proposals (filter), Proposal details (scope, historical matches, estimation, financials, recommendation & decision, offer/decline), Submitted offers, Historical projects (CRUD), Analytics, Company profile, Settings (company-level cost assumptions, language) |
+
+Marketplace API (all under `/api/v1`, session cookie + `X-Qantara-CSRF: 1` header on every call):
+`/auth/{register,login,logout,me,locale}`, `/client/{dashboard,projects,projects/{id},projects/{id}/analyze,projects/{id}/submissions,projects/{id}/offers,submissions}`,
+`/company/{profile,cost-assumptions,history,history/{id},dashboard,submissions,submissions/{id},submissions/{id}/analyze,submissions/{id}/offer,submissions/{id}/decline,offers,analytics}`,
+`/projects/{id}/document`. See `/docs` for schemas, `docs/TRACEABILITY.md` for requirement-to-code mapping and the
+audits, and `docs/CONFLICTS.md` for decisions where sources disagreed.
+
+Product rules enforced in code: no individual salaries or employee data (cost inputs are company-level band averages);
+no capacity management; no automated accept/reject (the recommendation is advisory, management submits or declines);
+clients never receive cost, margin or internal analysis fields (responses are built from field whitelists and tested
+for it); companies only see submissions addressed to them.
+
+---
+
+# Financial engine (original Export Deal Desk prototype, still available)
+
+The original stateless tools below are kept and reused by the marketplace's company financial analysis.
+The original single page is still served at `/app/`.
 
 ## The financial tools (T13 to T22)
 
@@ -44,9 +91,9 @@ Nothing here is a fact about your agency. All money is calculated by determinist
 | POST | `/api/v1/startup/unit-economics` | Our own company: LTV, CAC, break-even customers |
 | GET | `/api/v1/assumptions` | Every number with label, source and date |
 | POST | `/api/v1/rfps/terms` | Find the client's budget, tender type, payment terms, validity (needs a person to confirm) |
-| GET | `/app/` | The web page |
+| GET | `/app/` | The original Deal Desk page |
 
-The first quote simulator endpoints (`/quotes`, `/quotes/scenarios`) still use the older flat-base model in `config.json` under `pricing`.
+The first quote simulator endpoint (`/quotes`) still uses the older flat-base model in `config.json` under `pricing`. `/quotes/scenarios` accepts an optional `hours` field: with it, every FX/payroll cell prices the actual scoped project cost (fixed bug: previously the grid always used the flat base).
 
 ### Formulas in one place
 
@@ -250,6 +297,19 @@ HTML in an RFP is removed before cutting, and HTML tables are replaced by one li
 - **Model and retriever behind interfaces.** Tests use a fake model and a fake embedding, and the demo can use saved scopes. If Chroma cannot start, keyword search is used and a warning is returned.
 
 ## Known limitations
+
+Marketplace (details and status per requirement in `docs/TRACEABILITY.md`):
+- The official business documentation was not available; requirements were taken from the implementation brief (`docs/CONFLICTS.md` §0).
+- Rate card and overhead defaults are unverified placeholders until each company enters and confirms its own figures.
+- Historical similarity uses word overlap, not embeddings; the client-side extractor (no AI) uses a fixed vocabulary.
+- Without AI consent, risks and assumptions are not itemised (risk signals appear as recommendation conditions).
+- One user per company; no invitations, password reset, e-mail verification, notifications or login rate limiting.
+- Offers cannot be revised or withdrawn; the client compares offers per currency (no conversion between currencies).
+- Legacy stateless endpoints (`/quotes*`, `/rfps/*`, `/deals/*`, …) are unauthenticated; do not expose them publicly in production.
+- Chart.js could not be vendored here; analytics use small local SVG charts.
+- Arabic UI text has not been reviewed by a native speaker.
+
+Financial engine (original prototype):
 
 - Live Gemini calls are **not covered by automated tests** (they use a fake). Run one real call and check the output.
 - The Chroma path is tested with a fake word-hashing embedding. The real multilingual model is **not** covered by automated tests, so run `build_index` once and check the matches.
