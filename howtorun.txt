@@ -1,0 +1,133 @@
+QANTARA - HOW TO RUN
+====================
+
+Qantara is one FastAPI app. It serves the API and both web portals (client and company).
+You do NOT need Node, npm or any frontend build step. Run every command from the project
+folder (the folder that contains pyproject.toml).
+
+
+1. INSTALL THE TOOLS (one time)
+-------------------------------
+You only need "uv" (it installs the right Python version and all packages for you).
+
+  Linux / macOS:
+      curl -LsSf https://astral.sh/uv/install.sh | sh
+
+  Windows (PowerShell):
+      powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+
+Close and reopen the terminal, then check it works:
+      uv --version
+
+
+2. INSTALL THE PROJECT PACKAGES (one time)
+------------------------------------------
+      uv sync
+
+The first run downloads a lot (machine-learning libraries), so it can take several minutes.
+
+
+3. CREATE YOUR SETTINGS FILE (one time)
+---------------------------------------
+  Linux / macOS:   cp .env.example .env
+  Windows:         copy .env.example .env
+
+Open .env in an editor. The defaults work as they are. Things you may change:
+
+  GEMINI_API_KEY   Optional. Without it, RFPs are analysed by a local rule-based extractor.
+                   If you add a key, never commit .env and never paste the key anywhere else.
+                   (An old key was exposed in a previous .env.example: create a NEW key.)
+  RETRIEVER        Set to "keyword" if you have no internet or the model download fails.
+  DATABASE_URL     SQLite by default (a file at data/qantara.db). See section 9 for PostgreSQL.
+
+
+4. CREATE THE DATABASE (one time, and after every update)
+---------------------------------------------------------
+      uv run alembic upgrade head
+
+This creates (or updates) the database tables. It is safe to run again.
+
+
+5. ADD DEMO DATA (optional, one time)
+-------------------------------------
+This creates 3 demo companies (built from the SAMPLE projects in data/past_projects.json,
+clearly labelled "sample data") and 1 demo client. Choose a password for all demo accounts:
+
+  Linux / macOS:
+      QANTARA_DEMO_PASSWORD=demo-password-123 uv run python -m scripts.seed_demo
+
+  Windows (PowerShell):
+      $env:QANTARA_DEMO_PASSWORD="demo-password-123"; uv run python -m scripts.seed_demo
+
+  Windows (cmd):
+      set QANTARA_DEMO_PASSWORD=demo-password-123 && uv run python -m scripts.seed_demo
+
+If you do not set a password, a random one is generated and printed ONCE: copy it.
+
+Demo logins (password = the one you chose):
+      Client:     demo-client@qantara.local
+      Companies:  demo-company1@qantara.local
+                  demo-company2@qantara.local
+                  demo-company3@qantara.local
+
+
+6. START THE APP
+----------------
+      uv run uvicorn app.main:app --reload
+
+Then open in your browser:  http://localhost:8000
+
+Stop it with Ctrl+C. To use another port: add  --port 8080  (then open http://localhost:8080).
+
+
+7. TRY THE FULL JOURNEY
+-----------------------
+  a) Log in as demo-client@qantara.local (or register a new client).
+  b) On Home, enter a project title, upload a PDF/DOCX/TXT or paste RFP text, click "Analyze RFP".
+     Tick the consent box only if a Gemini key is set and you agree to send the text to Google.
+  c) Review the top matches, click "Select" on one, two or three companies, then "Send to selected".
+  d) Log out (sidebar, bottom). Log in as the company you sent it to
+     (Commerce Studio = company1, Logistics Labs = company2, Data & Booking Works = company3).
+  e) Dashboard -> "Review" -> "Run analysis". Check the tabs: historical matches, estimation,
+     financial analysis, recommendation. Then submit an offer or decline.
+  f) Log back in as the client: Projects -> "Compare offers".
+
+Language: click EN / ع at the top right (Arabic switches the layout to right-to-left).
+Company cost figures: Company portal -> Settings (until you enter and confirm them, they are
+labelled "unverified" placeholders).
+
+
+8. RUN THE TESTS
+----------------
+      uv run pytest
+
+No API key, internet or model download is needed (the AI is faked in tests).
+Expected: all tests pass (298 at the time of writing).
+
+
+9. OPTIONAL: POSTGRESQL INSTEAD OF SQLITE
+----------------------------------------
+      uv add "psycopg[binary]"
+Set in .env:
+      DATABASE_URL=postgresql+psycopg://USER:PASSWORD@localhost:5432/qantara
+Then run steps 4 to 6 again. No code changes are needed.
+
+
+10. OTHER PAGES
+---------------
+  http://localhost:8000/docs   Interactive API documentation
+  http://localhost:8000/app/   The original Deal Desk financial page (kept from the prototype)
+
+
+11. PROBLEMS?
+-------------
+  "uv: command not found"          Reopen the terminal after installing uv (step 1).
+  "no such table" errors           Run step 4:  uv run alembic upgrade head
+  Login fails with demo accounts   Run step 5 first, and use the password you chose.
+  Model download / SSL errors      Set RETRIEVER=keyword in .env and restart.
+  Port already in use              Start with another port:  --port 8080
+  Start over with an empty DB      Stop the app, delete data/qantara.db (and data/uploads/),
+                                   then run steps 4 and 5 again.
+  Analysis says "rule-based"       Normal without GEMINI_API_KEY or without ticking consent.
+
+More detail: README.md, docs/TRACEABILITY.md (what is built), docs/CONFLICTS.md (decisions).

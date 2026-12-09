@@ -92,15 +92,23 @@ def scenario_grid(
     cfg: PricingConfig,
     fx_shifts: tuple[Decimal, ...] = (Decimal("-0.10"), ZERO, Decimal("0.10")),
     payroll_increases: tuple[Decimal, ...] = (ZERO, Decimal("0.15"), Decimal("0.30")),
+    cost=None,
 ) -> list[ScenarioCell]:
-    """Margin under FX moves (rows of the grid) and payroll increases (columns)."""
+    """Margin under FX moves (rows of the grid) and payroll increases (columns).
+
+    With `cost` (a costing.ContractCost built from the scoped hours) every cell prices the ACTUAL scoped
+    project: labour and overhead grow with payroll, tools stay fixed. Without it the legacy flat base is used,
+    which is only meaningful for the old quote simulator."""
     cells: list[ScenarioCell] = []
     for increase in payroll_increases:
         for shift in fx_shifts:
             fx = _money(req.fx_rate * (ONE + shift))
-            result = price_quote(
-                QuoteRequest(price_usd=req.price_usd, fx_rate=fx, payroll_increase=increase), cfg
-            )
+            quote_req = QuoteRequest(price_usd=req.price_usd, fx_rate=fx, payroll_increase=increase)
+            if cost is None:
+                result = price_quote(quote_req, cfg)
+            else:
+                result = price_quote(quote_req, cfg, labour_egp=cost.labour, tools_egp=cost.tools,
+                                     overhead_egp=cost.overhead_with_growth(increase))
             cells.append(
                 ScenarioCell(
                     fx_rate=fx,
