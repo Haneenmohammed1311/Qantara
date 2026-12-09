@@ -131,3 +131,15 @@ Then run steps 4 to 6 again. No code changes are needed.
   Analysis says "rule-based"       Normal without GEMINI_API_KEY or without ticking consent.
 
 More detail: README.md, docs/TRACEABILITY.md (what is built), docs/CONFLICTS.md (decisions).
+
+
+12. DEMO SHOWCASE (ready-made data for a screen recording)
+----------------------------------------------------------
+      uv run alembic upgrade head
+      QANTARA_DEMO_PASSWORD=QantaraDemo2026 uv run python -m scripts.seed_showcase
+  (Windows PowerShell: $env:QANTARA_DEMO_PASSWORD="QantaraDemo2026"; uv run python -m scripts.seed_showcase)
+
+Then start the app (step 6) and log in. Password for every account: QantaraDemo2026
+      AI engineering company:  ai-company@qantara.local
+      AI client:               ai-client@qantara.local
+      Other demo accounts:     demo-client@qantara.local, demo-company1..3@qantara.local
