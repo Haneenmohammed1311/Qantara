@@ -12,6 +12,7 @@
     {"id":"P09","split":"train","title":"Appointment booking for a clinic network","summary":"Booking calendar, reminders by SMS, staff roles.","tech_tags":["booking","sms","roles"],"story_points":68,"estimated_hours":410,"actual_hours":500,"contract_usd":16500},
     {"id":"P10","split":"test","title":"Loyalty and coupons module","summary":"Points, coupon codes and promotion rules for an online store.","tech_tags":["ecommerce","promotions"],"story_points":36,"estimated_hours":220,"actual_hours":285,"contract_usd":8800},
     {"id":"P11","split":"train","title":"Scheduled reports and CSV export","summary":"Report builder with scheduled email delivery and CSV export.","tech_tags":["reporting","csv-export"],"story_points":20,"estimated_hours":120,"actual_hours":150,"contract_usd":4800},
-    {"id":"P12","split":"train","title":"Marketplace MVP","summary":"Two-sided marketplace with seller onboarding, listings and payments.","tech_tags":["marketplace","payments","search"],"story_points":150,"estimated_hours":900,"actual_hours":1180,"contract_usd":36000}
+    {"id":"P12","split":"train","title":"Marketplace MVP","summary":"Two-sided marketplace with seller onboarding, listings and payments.","tech_tags":["marketplace","payments","search"],"story_points":150,"estimated_hours":900,"actual_hours":1180,"contract_usd":36000},
+    {"id":"P13","split":"train","title":"Retail e-commerce REST API and storefront","summary":"A retail and e-commerce storefront with a REST API for product catalog, cart and checkout. Included UI/UX design, quality assurance, automated testing and Arabic RTL review.","tech_tags":["rest-api","ecommerce","payments","arabic-rtl"],"story_points":96,"estimated_hours":620,"actual_hours":700,"contract_usd":24000}
   ]
 }

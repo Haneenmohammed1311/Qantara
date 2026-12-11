@@ -25,7 +25,7 @@ from app.db.session import get_sessionmaker
 from app.services.taxonomy import find_terms, normalize_tags
 
 GROUPS = {
-    "Demo Commerce Studio (sample data)": ["P01", "P02", "P10", "P12"],
+    "Demo Commerce Studio (sample data)": ["P01", "P02", "P10", "P12", "P13"],
     "Demo Logistics Labs (sample data)": ["P05", "P06", "P07"],
     "Demo Data & Booking Works (sample data)": ["P03", "P04", "P08", "P09", "P11"],
 }
